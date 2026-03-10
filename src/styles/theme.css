@@ -1,0 +1,42 @@
+:root {
+  /* APT theme */
+  --color-primary: #B71C1C;
+  --color-primary-hover: #8B0000;
+  --color-secondary: #FFFFFF;
+  --color-accent: #1a237e;
+  --color-accent-muted: #37474f;
+  --color-text: #1a1a1a;
+  --color-text-muted: #5c5c5c;
+  --color-surface: #f5f5f5;
+  --color-card-bg: #ffffff;
+  --color-border: #e0e0e0;
+  --radius-card: 12px;
+  --radius-button: 12px;
+  --cta-min-height: 48px;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-button: 0 2px 6px rgba(183, 28, 28, 0.3);
+  --font-sans: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --animation-duration: 0.01ms;
+  }
+}
+
+/* SOS / alert pulse (respects reduced motion via theme) */
+@keyframes sos-pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(183, 28, 28, 0.4); }
+  50% { opacity: 0.95; box-shadow: 0 0 0 12px rgba(183, 28, 28, 0); }
+}
+
+.sos-pulse {
+  animation: sos-pulse 2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sos-pulse {
+    animation: none;
+  }
+}
